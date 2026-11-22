@@ -1,5 +1,13 @@
 locals {
-  repos = {
+  private_repos = {
+    "reifnir-private-projects" = {
+      "ebook-to-audiobook" = {
+        "description" = "A project to manage generating audiobooks from ebooks, and the automation around them (for personal use only, not for distribution)"
+      }
+    }
+  }
+
+  public_repos = {
     "reifnir-public-projects" = {
       "local-llm" = {
         "description" = "A project to manage the local LLMs that I run on my own hardware, and the automation around them"
@@ -42,20 +50,26 @@ locals {
     }
   }
 
-  # Flatten the nested group -> project structure into a single map keyed by
-  # the full project path, suitable for use with for_each.
-  git_repos = merge([
-    for group_path, projects in local.repos : {
-      for project_name, project in projects :
-      "${group_path}/${project_name}" => {
-        gitlab_parent_group_path = group_path
-        gitlab_project_name      = project_name
-        project_description      = project.description
-        # Not yet implemented in the git_repo module, so not passed in below.
-        automation_access = lookup(project, "automation-access", [])
+  # Flatten the nested visibility -> group -> project structure into a single
+  # map keyed by the full project path, suitable for use with for_each.
+  git_repos = merge(flatten([
+    for visibility, repos in {
+      public  = local.public_repos
+      private = local.private_repos
+      } : [
+      for group_path, projects in repos : {
+        for project_name, project in projects :
+        "${group_path}/${project_name}" => {
+          gitlab_parent_group_path = group_path
+          gitlab_project_name      = project_name
+          project_description      = project.description
+          visibility               = visibility
+          # Not yet implemented in the git_repo module, so not passed in below.
+          automation_access = lookup(project, "automation-access", [])
+        }
       }
-    }
-  ]...)
+    ]
+  ])...)
 }
 
 module "git_repo" {
@@ -65,4 +79,5 @@ module "git_repo" {
   gitlab_parent_group_path = each.value.gitlab_parent_group_path
   gitlab_project_name      = each.value.gitlab_project_name
   project_description      = each.value.project_description
+  visibility               = each.value.visibility
 }

@@ -86,7 +86,7 @@ resource "gitlab_project" "this" {
   snippets_access_level                            = "private"
   squash_option                                    = "never"
   topics                                           = []
-  visibility_level                                 = "public"
+  visibility_level                                 = var.visibility
   wiki_access_level                                = "disabled"
 
   lifecycle {

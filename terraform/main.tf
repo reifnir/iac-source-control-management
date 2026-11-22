@@ -9,6 +9,9 @@ locals {
 
   public_repos = {
     "reifnir-public-projects" = {
+      "great-books-of-the-western-world" = {
+        "description" = "A project to manage tracking my progress through the Great Books of the Western World series, and the automation around them"
+      }
       "local-llm" = {
         "description" = "A project to manage the local LLMs that I run on my own hardware, and the automation around them"
       }

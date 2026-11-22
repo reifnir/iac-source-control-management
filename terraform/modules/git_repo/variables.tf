@@ -15,3 +15,14 @@ variable "project_description" {
   type        = string
   nullable    = false
 }
+
+variable "visibility" {
+  description = "Visibility of both the GitLab project and its GitHub mirror: 'public' or 'private'"
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = contains(["public", "private"], var.visibility)
+    error_message = "visibility must be either 'public' or 'private'."
+  }
+}

@@ -1,13 +1,17 @@
 locals {
   gitlab_project_full_path = "${var.gitlab_parent_group_path}/${var.gitlab_project_name}"
-  github_project_name      = replace(trimprefix(local.gitlab_project_full_path, "reifnir-public-projects/"), "/", "-")
+  # Drop the top-level GitLab group (e.g. 'reifnir-public-projects' or
+  # 'reifnir-private-projects') and flatten the rest, since GitHub has no
+  # nested groups: 'reifnir-public-projects/iac/dns' -> 'iac-dns'
+  gitlab_path_segments = split("/", local.gitlab_project_full_path)
+  github_project_name  = join("-", slice(local.gitlab_path_segments, 1, length(local.gitlab_path_segments)))
 }
 
 resource "github_repository" "mirror" {
   name        = local.github_project_name
   description = var.project_description
 
-  visibility = "public"
+  visibility = var.visibility
 }
 
 # GitHub's published SSH host keys, from https://api.github.com/meta

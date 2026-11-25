@@ -11,7 +11,7 @@ variable "gitlab_project_name" {
 }
 
 variable "project_description" {
-  description = "Both the name and path of the Gitlab project, e.g. 'my-project'"
+  description = "An open text description of the Gitlab project, e.g. 'My awesome project'"
   type        = string
   nullable    = false
 }

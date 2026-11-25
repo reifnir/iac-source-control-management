@@ -2,28 +2,29 @@ locals {
   private_repos = {
     "reifnir-private-projects" = {
       "ebook-to-audiobook" = {
-        "description" = "A project to manage generating audiobooks from ebooks, and the automation around them (for personal use only, not for distribution)"
+        "description"       = "A project to manage generating audiobooks from ebooks, and the automation around them (for personal use only, not for distribution)"
+        "automation-access" = ["Reifnir-Prod"]
       }
     }
   }
-
   public_repos = {
     "reifnir-public-projects" = {
       "great-books-of-the-western-world" = {
         "description" = "A project to manage tracking my progress through the Great Books of the Western World series, and the automation around them"
       }
       "local-llm" = {
-        "description" = "A project to manage the local LLMs that I run on my own hardware, and the automation around them"
+        "description"       = "A project to manage the local LLMs that I run on my own hardware, and the automation around them"
+        "automation-access" = ["Reifnir-Prod"]
       }
     }
 
     "reifnir-public-projects/iac" = {
       "aws-automation-identity" = {
-        "description" = "Manages the AWS identity that we'll use for automation jobs"
+        "description"       = "Manages the AWS identity that we'll use for automation jobs"
+        "automation-access" = ["Reifnir-Delivery"]
       }
       "dns" = {
-        "description"       = "Need a place to manage DNS zones and more-stable DNS records like email, etc"
-        "automation-access" = ["Reifnir-Aggregator"]
+        "description" = "Need a place to manage DNS zones and more-stable DNS records like email, etc"
       }
       "github-fiddling" = {
         "description" = "I have a lot more experience with GitLab automation than GitHub, so I need a project to use as a sandbox for learning."
@@ -35,20 +36,24 @@ locals {
         "description" = "Job templates for Gitlab initially, but GitHub later if I need to run some automation there at some point"
       }
       "source-control-management" = {
-        "description" = "Need a project to manage creating and syncing repos across Gitlab and GitHub, and the tedious work of setting default properties, etc"
+        "description"       = "Need a project to manage creating and syncing repos across Gitlab and GitHub, and the tedious work of setting default properties, etc"
+        "automation-access" = ["Reifnir-Delivery"]
       }
       "terraform-state" = {
-        "description" = "Need a place to store terraform state, so have to bootstrap it somewhere"
+        "description"       = "Need a place to store terraform state, so have to bootstrap it somewhere"
+        "automation-access" = ["Reifnir-Delivery"]
       }
     }
 
     "reifnir-public-projects/iac/aws-organization" = {
       "aws-access-management" = {
-        "description"       = "Need a project to declaratively manage AWS IAM Identity Center users and permission set assignments"
-        "automation-access" = ["*"]
+        "description" = "Need a project to declaratively manage AWS IAM Identity Center users and permission set assignments"
+        # Still need access to root until I can move the state
+        "automation-access" = ["Reifnir-Root", "Reifnir-Delivery"]
       }
       "org-build-out" = {
-        "description" = "Place to manage the overall deployment and progress in setting up my AWS org (with a few shortcuts for cost savings reasons)"
+        "description"       = "Place to manage the overall deployment and progress in setting up my AWS org (with a few shortcuts for cost savings reasons)"
+        "automation-access" = ["Reifnir-Delivery"]
       }
     }
   }
@@ -67,7 +72,8 @@ locals {
           gitlab_project_name      = project_name
           project_description      = project.description
           visibility               = visibility
-          # Not yet implemented in the git_repo module, so not passed in below.
+          # Not used by the git_repo module; published in outputs.tf for the
+          # aws-automation-identity project to grant OIDC access from.
           automation_access = lookup(project, "automation-access", [])
         }
       }

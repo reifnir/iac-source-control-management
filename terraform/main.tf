@@ -47,8 +47,9 @@ locals {
 
     "reifnir-public-projects/iac/aws-organization" = {
       "aws-access-management" = {
-        "description"       = "Need a project to declaratively manage AWS IAM Identity Center users and permission set assignments"
-        "automation-access" = ["Reifnir-Delivery"]
+        "description" = "Need a project to declaratively manage AWS IAM Identity Center users and permission set assignments"
+        # Still need access to root until I can move the state
+        "automation-access" = ["Reifnir-Root", "Reifnir-Delivery"]
       }
       "org-build-out" = {
         "description"       = "Place to manage the overall deployment and progress in setting up my AWS org (with a few shortcuts for cost savings reasons)"

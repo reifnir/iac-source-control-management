@@ -33,7 +33,8 @@ locals {
         "description" = "Don't want to pay for more minutes on the included runners, so making it easier to run one locally while I'm fiddling."
       }
       "job-templates" = {
-        "description" = "Job templates for Gitlab initially, but GitHub later if I need to run some automation there at some point"
+        "description"       = "Job templates for Gitlab initially, but GitHub later if I need to run some automation there at some point"
+        "automation-access" = ["Reifnir-Root", "Reifnir-Delivery"]
       }
       "source-control-management" = {
         "description"       = "Need a project to manage creating and syncing repos across Gitlab and GitHub, and the tedious work of setting default properties, etc"
@@ -49,7 +50,7 @@ locals {
       "aws-access-management" = {
         "description" = "Need a project to declaratively manage AWS IAM Identity Center users and permission set assignments"
         # Still need access to root until I can move the state
-        "automation-access" = ["Reifnir-Root", "Reifnir-Delivery"]
+        "automation-access" = ["Reifnir-Delivery"]
       }
       "org-build-out" = {
         "description"       = "Place to manage the overall deployment and progress in setting up my AWS org (with a few shortcuts for cost savings reasons)"

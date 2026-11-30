@@ -9,6 +9,10 @@ locals {
   }
   public_repos = {
     "reifnir-public-projects" = {
+      "ai-settings" = {
+        "description"       = "A project to manage my AI settings, and the automation around them"
+        "automation-access" = ["Reifnir-Prod"]
+      }
       "great-books-of-the-western-world" = {
         "description" = "A project to manage tracking my progress through the Great Books of the Western World series, and the automation around them"
       }

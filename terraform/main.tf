@@ -5,6 +5,11 @@ locals {
         "description"       = "A project to manage generating audiobooks from ebooks, and the automation around them (for personal use only, not for distribution)"
         "automation-access" = ["Reifnir-Prod"]
       }
+      "media-center" = {
+        "description" = "A project to manage my media library, and the automation around it"
+        # Only run jobs on my own runners, never on GitLab's hosted ones
+        "disable-gitlab-hosted-runners" = true
+      }
     }
   }
   public_repos = {

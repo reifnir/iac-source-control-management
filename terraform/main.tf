@@ -73,10 +73,11 @@ locals {
       for group_path, projects in repos : {
         for project_name, project in projects :
         "${group_path}/${project_name}" => {
-          gitlab_parent_group_path = group_path
-          gitlab_project_name      = project_name
-          project_description      = project.description
-          visibility               = visibility
+          gitlab_parent_group_path      = group_path
+          gitlab_project_name           = project_name
+          project_description           = project.description
+          visibility                    = visibility
+          disable_gitlab_hosted_runners = lookup(project, "disable-gitlab-hosted-runners", false)
           # Not used by the git_repo module; published in outputs.tf for the
           # aws-automation-identity project to grant OIDC access from.
           automation_access = lookup(project, "automation-access", [])
@@ -90,8 +91,9 @@ module "git_repo" {
   source   = "./modules/git_repo"
   for_each = local.git_repos
 
-  gitlab_parent_group_path = each.value.gitlab_parent_group_path
-  gitlab_project_name      = each.value.gitlab_project_name
-  project_description      = each.value.project_description
-  visibility               = each.value.visibility
+  gitlab_parent_group_path      = each.value.gitlab_parent_group_path
+  gitlab_project_name           = each.value.gitlab_project_name
+  project_description           = each.value.project_description
+  visibility                    = each.value.visibility
+  disable_gitlab_hosted_runners = each.value.disable_gitlab_hosted_runners
 }

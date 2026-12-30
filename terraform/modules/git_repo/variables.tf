@@ -26,3 +26,10 @@ variable "visibility" {
     error_message = "visibility must be either 'public' or 'private'."
   }
 }
+
+variable "disable_gitlab_hosted_runners" {
+  description = "Override that stops the project's CI jobs from running on GitLab's hosted (instance) runners, leaving only group and project runners to pick them up."
+  type        = bool
+  nullable    = false
+  default     = false
+}

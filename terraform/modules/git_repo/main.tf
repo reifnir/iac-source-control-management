@@ -82,7 +82,7 @@ resource "gitlab_project" "this" {
   resolve_outdated_diff_discussions                = false
   resource_group_default_process_mode              = "oldest_first"
   security_and_compliance_access_level             = "private"
-  shared_runners_enabled                           = true
+  shared_runners_enabled                           = !var.disable_gitlab_hosted_runners
   snippets_access_level                            = "private"
   squash_option                                    = "never"
   topics                                           = []
